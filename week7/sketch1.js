@@ -1,12 +1,11 @@
 
-let eyes = [];    // all the pairs of eyes on screen
-let offset = 0;   // how far the tunnel has moved
-let shift = 0;    // counts how many rings have gone by
+let eyes = [];    
+let offset = 0;   
+let shift = 0;    
 
 function setup() {
   createCanvas(windowWidth, windowHeight);
 
-  // start with some eyes already on screen (biggest first)
   for (let i = 7; i >= 0; i--) {
     eyes.push(makeEyes(i * 0.13));
   }
@@ -15,7 +14,6 @@ function setup() {
 function draw() {
   drawTunnel();
 
-  // add a new pair every so often
   if (frameCount % 130 == 0) {
     eyes.push(makeEyes(0));
   }
@@ -27,7 +25,6 @@ function draw() {
     drawEyes(e);
   }
 
-  // remove the oldest pair once it's gone off screen
   if (eyes[0].p >= 1) {
     eyes.shift();
   }
@@ -39,7 +36,7 @@ function windowResized() {
 
 
 function drawTunnel() {
-  background(22, 6, 38); // almost black purple
+  background(22, 6, 38); 
   noStroke();
 
   offset += 0.007;
@@ -55,9 +52,9 @@ function drawTunnel() {
     let ring = i - shift;
 
     if (ring % 2 == 0) {
-      fill(110, 8, 28);   // dark blood red
+      fill(110, 8, 28);   
     } else {
-      fill(22, 6, 38);    // almost black purple
+      fill(22, 6, 38);    
     }
 
     beginShape();
@@ -72,7 +69,7 @@ function drawTunnel() {
 
 function makeEyes(p) {
   return {
-    p: p,                      // 0 = middle of the screen, 1 = off the edge
+    p: p,                      
     angle: random(TWO_PI),     // which way it flies out
     tilt: random(-0.3, 0.3),
     seed: random(100),
@@ -80,13 +77,12 @@ function makeEyes(p) {
 }
 
 function drawEyes(e) {
-  let maxDist = dist(0, 0, width / 2, height / 2) + 150;   // far enough that they leave the screen completely
+  let maxDist = dist(0, 0, width / 2, height / 2) + 150;   
   let d = pow(e.p, 1.9) * maxDist;
   let x = width / 2 + cos(e.angle) * d;
   let y = height / 2 + sin(e.angle) * d;
-  let size = 0.02 + pow(e.p, 1.7) * 0.6;   // make this number bigger for bigger eyes
+  let size = 0.02 + pow(e.p, 1.7) * 0.6;   
 
-  // sleepy eyelids that slowly droop up and down
   let lid = 0.35 + 0.2 * sin(frameCount * 0.03 + e.seed);
 
   // every now and then do a slow blink
@@ -99,7 +95,6 @@ function drawEyes(e) {
   translate(x, y);
   rotate(e.tilt);
   scale(size);
-
 
   push();
   translate(-70, 0);
